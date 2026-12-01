@@ -13,7 +13,7 @@ jobs:
     name: Syntax and docs checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Shell syntax
         run: |
           for f in run-everything.sh lock-down-network.sh playbooks/*.sh services/*.sh; do
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Preflight
         run: bash run-everything.sh --check
       - name: Run the OWASP scenarios
