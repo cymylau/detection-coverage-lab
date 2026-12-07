@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # every branch, full history
 
@@ -57,7 +57,7 @@ jobs:
           [ "$n" -gt 0 ] || { echo "::error::no commits in the last ${DAYS} days"; exit 1; }
           { echo "since=${since%T*}"; echo "until=${until%T*}"; echo "commits=$n"; } >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ${{ env.PGT_REPO }}
           ref: ${{ env.PGT_SHA }}
